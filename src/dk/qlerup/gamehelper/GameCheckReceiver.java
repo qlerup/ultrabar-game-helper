@@ -6,6 +6,10 @@ import android.content.Intent;
 
 public final class GameCheckReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context context, Intent intent) {
-        setResultCode(StudioSettingsReceiver.enabled(context, intent.getStringExtra("studio_game")) ? 17 : 0);
+        if (StudioSettingsReceiver.enabled(context, intent.getStringExtra("studio_game"))) {
+            GameWidget.detected(context);
+            // 18 acknowledges an inline update; older monitors launch only on 17.
+            setResultCode(18);
+        } else setResultCode(0);
     }
 }

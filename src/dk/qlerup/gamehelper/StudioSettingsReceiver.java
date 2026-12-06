@@ -31,5 +31,6 @@ public final class StudioSettingsReceiver extends StudioSettingsBridge {
             edit.putBoolean(key, values.getBoolean(key));
         }
         if (!edit.commit()) throw new java.io.IOException("Could not save game choices");
+        GameWidget.refresh(context);
     }
 }

@@ -1,0 +1,15 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tile" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#172126" android:contentDescription="Open ROB RUN guide">
+    <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/rob_run" android:scaleType="centerCrop" android:contentDescription="@null"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:orientation="vertical" android:gravity="center_horizontal"
+        android:background="@drawable/widget_shade" android:paddingTop="28dp" android:paddingBottom="18dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="ROB RUN" android:textSize="24sp" android:fontFamily="sans-serif-condensed" android:textStyle="bold"
+            android:textColor="#ffffff" android:letterSpacing="0.04"/>
+        <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Guide ready" android:textSize="15sp" android:textColor="#b5f2d5"/>
+    </LinearLayout>
+</FrameLayout>
