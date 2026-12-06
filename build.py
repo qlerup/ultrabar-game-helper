@@ -29,6 +29,8 @@ with tempfile.TemporaryDirectory(prefix="game-helper-build-") as directory:
     run(TOOLS / f"aapt{EXE}", "package", "-f", "-M", ROOT / "AndroidManifest.xml",
         "-I", PLATFORM, "-S", ROOT / "res", "-A", ROOT / "assets", "-F", unsigned)
     with zipfile.ZipFile(unsigned, "a", compression=zipfile.ZIP_DEFLATED) as apk:
+        apk.write(ROOT / "widget.json", "assets/ultrabar-widgets.json")
+        apk.writestr("assets/ultrabar-panel.json",subprocess.check_output(["node","build_panel.js"],cwd=ROOT))
         apk.write(ROOT / "studio-settings.json", "assets/studio-settings.json")
         apk.write(build / "classes.dex", "classes.dex")
     aligned = build / "aligned.apk"

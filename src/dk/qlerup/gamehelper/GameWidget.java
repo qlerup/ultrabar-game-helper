@@ -24,7 +24,7 @@ public final class GameWidget extends AppWidgetProvider {
     static RemoteViews render(Context c) {
         String pkg = c.getPackageName();
         RemoteViews view = new RemoteViews(pkg, c.getResources().getIdentifier("game_widget", "layout", pkg));
-        view.setTextViewText(c.getResources().getIdentifier("status","id",pkg), running(c) ? "Game running" : "Guide ready");
+        view.setTextViewText(c.getResources().getIdentifier("status","id",pkg), running(c) ? "Game running" : "");
         Intent open = new Intent(c, GuideActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         view.setOnClickPendingIntent(c.getResources().getIdentifier("tile","id",pkg),
             PendingIntent.getActivity(c, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
@@ -34,6 +34,11 @@ public final class GameWidget extends AppWidgetProvider {
     static void refresh(Context c) {
         AppWidgetManager manager = AppWidgetManager.getInstance(c);
         manager.updateAppWidget(new ComponentName(c, GameWidget.class), render(c));
+    }
+
+    static void stopped(Context c) {
+        c.getSharedPreferences("widget", 0).edit().remove("until").apply();
+        refresh(c);
     }
 
     static void detected(Context c) {

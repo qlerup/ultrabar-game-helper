@@ -10,6 +10,6 @@
             android:text="ROB RUN" android:textSize="24sp" android:fontFamily="sans-serif-condensed" android:textStyle="bold"
             android:textColor="#ffffff" android:letterSpacing="0.04"/>
         <TextView android:id="@+id/status" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Guide ready" android:textSize="15sp" android:textColor="#b5f2d5"/>
+            android:text="" android:textSize="15sp" android:textColor="#b5f2d5"/>
     </LinearLayout>
 </FrameLayout>

@@ -67,7 +67,11 @@ def monitor():
             names = running()
             active = [key for key, exe in games.items() if exe.casefold() in names]
             if not active:
-                shown = None
+                if shown:
+                    rc, reply = adb("-s", shown[0], "shell", "am", "broadcast", "-n",
+                                    PACKAGE + "/.GameCheckReceiver", "-a", PACKAGE + ".STOPPED")
+                    if not rc:
+                        shown = None
             else:
                 device = target()
                 rc, state = adb("-s", device, "get-state")
@@ -84,6 +88,9 @@ def monitor():
                         rc, reply = adb("-s", device, "shell", "am", "broadcast",
                                         "--include-stopped-packages", "-n", PACKAGE + "/.GameCheckReceiver",
                                         "--es", "studio_game", game)
+                        if not rc and re.search(r"^Broadcast completed: result=18$", reply, re.MULTILINE):
+                            shown = (device, game)
+                            break
                         if rc or not re.search(r"^Broadcast completed: result=17$", reply, re.MULTILINE):
                             continue
                         if shown != (device, game):
