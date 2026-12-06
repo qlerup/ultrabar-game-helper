@@ -3,6 +3,7 @@ import csv
 import ipaddress
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import socket
@@ -69,18 +70,30 @@ def monitor():
                 shown = None
             else:
                 device = target()
-                game = shown[1] if shown and shown[1] in active else active[0]
                 rc, state = adb("-s", device, "get-state")
                 if rc or state != "device":
                     shown = None
                     adb("connect", device)
-                if shown != (device, game):
-                    rc, model = adb("-s", device, "shell", "getprop", "ro.product.model")
-                    if not rc and model == "CB01":
-                        rc, reply = adb("-s", device, "shell", "am", "start", "-W", "-n",
-                                        PACKAGE + "/.GuideActivity", "--es", "studio_game", game)
-                        if not rc and "Status: ok" in reply and "Error" not in reply:
-                            shown = (device, game)
+                rc, model = adb("-s", device, "shell", "getprop", "ro.product.model")
+                if not rc and model == "CB01":
+                    # Preserve the selected session while that game is eligible.
+                    if shown and shown[0] == device and shown[1] in active:
+                        active.remove(shown[1])
+                        active.insert(0, shown[1])
+                    for game in active:
+                        rc, reply = adb("-s", device, "shell", "am", "broadcast",
+                                        "--include-stopped-packages", "-n", PACKAGE + "/.GameCheckReceiver",
+                                        "--es", "studio_game", game)
+                        if rc or not re.search(r"^Broadcast completed: result=17$", reply, re.MULTILINE):
+                            continue
+                        if shown != (device, game):
+                            rc, reply = adb("-s", device, "shell", "am", "start", "-W", "-n",
+                                            PACKAGE + "/.GuideActivity", "--es", "studio_game", game)
+                            if not rc and "Status: ok" in reply and "Error" not in reply:
+                                shown = (device, game)
+                        break
+                    else:
+                        shown = None
         except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
             pass
         time.sleep(5)

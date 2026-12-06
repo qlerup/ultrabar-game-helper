@@ -1,1 +1,31 @@
-*{box-sizing:border-box}body{margin:0;background:#171420;color:#fbf5fc;font:16px/1.3 Roboto,sans-serif;display:flex;min-height:100vh}header{width:140px;padding:20px 14px;border-right:1px solid #494050;background:#231d30;flex-shrink:0}.brand{font-weight:bold;font-size:17px;margin-bottom:18px}select,button{font:inherit;color:inherit;background:#32293e;border:1px solid #695779;border-radius:8px;min-height:44px;padding:8px 12px}select{width:100%;font-size:14px}button:focus,select:focus{outline:2px solid #efb9ff}main{padding:14px 20px;flex:1;min-width:0}h1{font-size:24px;margin:0 0 8px}h2,small{font-size:13px;font-weight:600;color:#d4b8dd;margin:0 0 5px}#keys{display:flex;flex-wrap:wrap;gap:8px}.key{text-align:left;min-width:220px;border-left:5px solid #d59bfb;display:flex;flex-direction:column;gap:3px}.key strong{font-size:19px}.key span{color:#f1d8fc}.key small{font-weight:400}.heading,.columns{display:flex;align-items:center;gap:14px}.heading h1{margin:0}.columns{align-items:flex-start;margin-top:8px;gap:20px}.columns section{flex:1;border-top:1px solid #59495e;padding-top:5px}ul{list-style:none;padding:0;margin:0}li{display:inline-flex;align-items:center;margin:3px 12px 3px 0;gap:6px;white-space:nowrap}li b{color:#edc4ff;font-size:21px}li span{font-size:15px}li em{font-size:12px;color:#cebed4;font-style:normal}@media(max-height:200px){header{padding:8px}main{padding:5px 12px}.brand{margin-bottom:5px}.heading h1{font-size:18px}.columns{margin-top:3px}}@media(max-width:520px){header{width:100px;padding:10px 6px}main{padding:8px}.columns{gap:8px}.columns section{min-width:0}li{white-space:normal}}
+* {box-sizing:border-box}
+:root {color-scheme:dark; font:16px/1.2 Roboto,Arial,sans-serif; color:#f3f6f5; background:#101718}
+body {margin:0}
+header {display:flex; align-items:center; gap:12px; min-height:46px; padding:2px 18px; border-bottom:1px solid #35403f}
+button,select,a {font:inherit; color:inherit}
+header button,select,#fold {background:transparent; border:0; min-height:44px; padding:10px 6px; font-weight:700}
+select {max-width:40vw} select:disabled {opacity:1; appearance:none; color:inherit}
+#fold {margin-left:auto; text-decoration:none; white-space:nowrap; color:#baf3ce}
+#trail,#extras,.sub {color:#b8c8c4}
+main {padding:10px 20px 14px}
+h1 {font-size:clamp(22px,3vw,32px); margin:0 0 8px; line-height:1.08}
+#options,#metrics {display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px}
+.option,.metric {border:1px solid #40504d; background:#202c2b; border-radius:12px; padding:10px 14px; text-align:left}
+.option {display:flex; align-items:center; min-height:60px; gap:12px; cursor:pointer}
+.option strong,.sub {display:block}
+.option strong {font-size:19px}
+.sub {font-size:14px; margin-top:3px}
+.option:after {content:'›'; margin-left:auto; color:#b9ccc6; font-size:24px}
+button:focus-visible,a:focus-visible,select:focus-visible {outline:3px solid #bcf6c6; outline-offset:-3px}
+.key-symbol {position:relative; flex:none; width:36px; height:12px; background:currentColor; border-radius:3px; margin:4px 2px 4px 3px; transform:rotate(-30deg)}
+.key-symbol:before {content:''; position:absolute; width:13px; height:13px; left:-4px; top:-5px; background:#202c2b; border:5px solid currentColor; border-radius:50%}
+.key-symbol:after {content:''; position:absolute; right:3px; top:7px; width:5px; height:10px; background:currentColor}
+.purple {color:#d39dff}
+.metric b,.metric span {display:block}
+.metric b {font-size:clamp(28px,5vw,50px); line-height:1; margin-bottom:3px; font-variant-numeric:tabular-nums}
+.metric:first-child {color:#c3f6b6; background:#223b2e; border-color:#547e61}
+#extras {font-size:15px; margin:8px 0 0}
+[hidden] {display:none!important}
+@media(min-width:700px){#options {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){header {padding-inline:8px; gap:5px} #trail {font-size:13px} main {padding:8px} #metrics {grid-template-columns:repeat(3,1fr)} .metric {padding:8px}}
+@media(max-height:175px){header {min-height:34px} header button,select,#fold {min-height:34px;padding-block:4px} main {padding-block:5px} h1 {font-size:20px;margin-bottom:4px} .metric {padding:4px 10px} .metric b {font-size:26px} .option {min-height:46px} #extras {margin-top:4px}}
