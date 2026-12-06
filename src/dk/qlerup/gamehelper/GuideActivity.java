@@ -42,11 +42,9 @@ public final class GuideActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL);
         getWindow().setGravity(Gravity.RIGHT | Gravity.CENTER_VERTICAL);
         makeCard();
-        resize(false, false);
-        if (state != null && state.getBoolean("expanded")) {
-            resize(true, false);
-            guide.restoreState(state);
-        }
+        boolean open = state == null ? !getIntent().hasExtra("studio_game") : state.getBoolean("expanded");
+        resize(open, false);
+        if (open && state != null) guide.restoreState(state);
     }
 
     private void makeCard() {
@@ -123,8 +121,10 @@ public final class GuideActivity extends Activity {
         if (!accept(intent)) return;
         setIntent(intent);
         makeCard();
-        resize(false, false);
-        if (guide != null) { guide.destroy(); guide = null; }
+        boolean manual = !intent.hasExtra("studio_game");
+        resize(manual, true);
+        if (manual) guide.loadUrl(PAGE + "#" + game);
+        else if (guide != null) { guide.destroy(); guide = null; }
     }
 
     @Override protected void onSaveInstanceState(Bundle state) {
