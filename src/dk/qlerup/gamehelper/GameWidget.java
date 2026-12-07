@@ -26,9 +26,13 @@ public final class GameWidget extends AppWidgetProvider {
         RemoteViews view = new RemoteViews(pkg, c.getResources().getIdentifier("game_widget", "layout", pkg));
         boolean active = running(c);
         view.setImageViewResource(c.getResources().getIdentifier("artwork","id",pkg),
-            c.getResources().getIdentifier(active ? "rob_run" : "launcher","drawable",pkg));
+            c.getResources().getIdentifier(active ? "rob_run" : "idle_guide","drawable",pkg));
         view.setTextViewText(c.getResources().getIdentifier("title","id",pkg),active ? "ROB RUN" : "Game Helper");
         view.setTextViewText(c.getResources().getIdentifier("status","id",pkg), active ? "Game running" : "");
+        view.setViewVisibility(c.getResources().getIdentifier("session_caption","id",pkg),
+            active ? android.view.View.VISIBLE : android.view.View.GONE);
+        view.setContentDescription(c.getResources().getIdentifier("tile","id",pkg),
+            active ? "ROB RUN running. Open key guide" : "Game Helper. No game detected. Open ROB RUN key guide");
         Intent open = new Intent(c, GuideActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         view.setOnClickPendingIntent(c.getResources().getIdentifier("tile","id",pkg),
             PendingIntent.getActivity(c, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));

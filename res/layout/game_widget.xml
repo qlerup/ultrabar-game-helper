@@ -2,8 +2,8 @@
     android:id="@+id/tile" android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="#172126" android:contentDescription="Open Game Helper">
     <ImageView android:id="@+id/artwork" android:layout_width="match_parent" android:layout_height="match_parent"
-        android:src="@drawable/launcher" android:scaleType="centerCrop" android:contentDescription="@null"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:src="@drawable/idle_guide" android:scaleType="fitXY" android:contentDescription="@null"/>
+    <LinearLayout android:id="@+id/session_caption" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_gravity="bottom" android:orientation="vertical" android:gravity="center_horizontal"
         android:background="@drawable/widget_shade" android:paddingTop="28dp" android:paddingBottom="18dp">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
