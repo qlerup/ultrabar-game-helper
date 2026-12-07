@@ -36,7 +36,45 @@ function groups(keys, field) {
   return result;
 }
 const count = keys => keys.length + (keys.length === 1 ? " key" : " keys");
+const atlas = new Image();
+atlas.src = "looty_bay.png";
+let mapFrame = 0;
+function showMap(key) {
+  const button = el("map-button");
+  button.hidden = !key.pin;
+  if (!key.pin) return;
+  button.setAttribute("aria-label", "Zoom to " + key.name);
+  const canvas = el("map");
+  const ctx = canvas.getContext("2d");
+  const [x,y] = key.pin;
+  const side = canvas.width;
+  function paint(progress) {
+    if (!atlas.complete || !atlas.naturalWidth) return;
+    const size = side * (1 + 3 * progress);
+    const offset = fraction => Math.max(side-size, Math.min(0,
+      progress*side/2 - fraction*(size-side+progress*side)));
+    const left=offset(x), top=offset(y);
+    ctx.drawImage(atlas,left,top,size,size);
+    ctx.beginPath();
+    ctx.arc(left+x*size,top+y*size,side*0.026,0,2*Math.PI);
+    ctx.fillStyle="#ffd477"; ctx.fill();
+    ctx.strokeStyle="#322414"; ctx.lineWidth=side*0.012; ctx.stroke();
+  }
+  paint(0);
+  atlas.onload = () => paint(0);
+  button.onclick = () => {
+    cancelAnimationFrame(mapFrame);
+    const start = performance.now();
+    function draw(now) {
+      const t = Math.max(0,Math.min(1,(now-start)/3200));
+      paint((1-Math.cos(Math.PI*t))/2);
+      if (t<1) mapFrame=requestAnimationFrame(draw);
+    }
+    mapFrame=requestAnimationFrame(draw);
+  };
+}
 function render() {
+  cancelAnimationFrame(mapFrame);
   let parts;
   try { parts = location.hash.slice(1).split("/").map(decodeURIComponent); }
   catch (_) { parts = []; }
@@ -59,13 +97,14 @@ function render() {
     trail = [color, district];
     parent = local.length > 1 ? [...base,color,district,site] : [...base,color,district];
     el("metrics").textContent = "";
-    for (const [value,label] of [key.equipment[0], ...key.contents.slice(0,2)]) {
+    for (const [value,label] of key.metrics) {
       const metric = node("div", "");
       metric.className = "metric";
       metric.append(node("b", value),node("span", label));
       el("metrics").append(metric);
     }
-    el("extras").textContent = "1 computer · Optional: 1 USB Hacking Tool · Key value ≈ $" + key.price;
+    el("extras").textContent = key.note;
+    showMap(key);
   } else if (local.length) {
     title = site;
     trail = [color,district];

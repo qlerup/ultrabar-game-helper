@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dk.qlerup.gamehelper" android:versionCode="105" android:versionName="1.0.5">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dk.qlerup.gamehelper" android:versionCode="106" android:versionName="1.0.6">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
     <application android:label="Game Helper" android:icon="@drawable/launcher" android:allowBackup="false" android:debuggable="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
         <meta-data android:name="ultrabar.guidePanel" android:value="1"/>

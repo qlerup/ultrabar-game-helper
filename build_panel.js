@@ -30,10 +30,11 @@ for(const [color,keys] of groups(guide.keys,"color")) {
       for(const key of local) {
         link(rooms,rooms===locations?site:key.room,rooms===locations?key.room:site,key.id);
         const info=page(key.id,site+"  /  "+key.room);
-        info.cards=[key.equipment[0],...key.contents.slice(0,2)].map(([label,detail])=>({label,detail}));
-        info.note="1 computer   ·   Optional: 1 USB Hacking Tool   ·   Key value ≈ $"+key.price;
+        info.cards=key.metrics.map(([label,detail])=>({label,detail}));
+        info.note=key.note;
+        if (key.pin) info.pin=key.pin;
       }
     }
   }
 }
-process.stdout.write(JSON.stringify({api:1,pages}));
+process.stdout.write(JSON.stringify({api:1,activeArtwork:"session_art",mapArtwork:"looty_bay",pages}));

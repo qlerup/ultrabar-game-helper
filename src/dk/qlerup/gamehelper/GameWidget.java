@@ -16,7 +16,7 @@ public final class GameWidget extends AppWidgetProvider {
     private static final String EXPIRE = "dk.qlerup.gamehelper.EXPIRE";
     private static final long TIMEOUT_MS = 30000;
 
-    private static boolean running(Context c) {
+    static boolean running(Context c) {
         long left = c.getSharedPreferences("widget", 0).getLong("until", 0) - SystemClock.elapsedRealtime();
         return left > 0 && left <= TIMEOUT_MS && StudioSettingsReceiver.enabled(c, "rob-run");
     }
@@ -24,7 +24,11 @@ public final class GameWidget extends AppWidgetProvider {
     static RemoteViews render(Context c) {
         String pkg = c.getPackageName();
         RemoteViews view = new RemoteViews(pkg, c.getResources().getIdentifier("game_widget", "layout", pkg));
-        view.setTextViewText(c.getResources().getIdentifier("status","id",pkg), running(c) ? "Game running" : "");
+        boolean active = running(c);
+        view.setImageViewResource(c.getResources().getIdentifier("artwork","id",pkg),
+            c.getResources().getIdentifier(active ? "rob_run" : "launcher","drawable",pkg));
+        view.setTextViewText(c.getResources().getIdentifier("title","id",pkg),active ? "ROB RUN" : "Game Helper");
+        view.setTextViewText(c.getResources().getIdentifier("status","id",pkg), active ? "Game running" : "");
         Intent open = new Intent(c, GuideActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         view.setOnClickPendingIntent(c.getResources().getIdentifier("tile","id",pkg),
             PendingIntent.getActivity(c, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));

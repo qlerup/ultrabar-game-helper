@@ -11,7 +11,7 @@ public final class WidgetStatus extends ContentProvider {
     @Override public boolean onCreate() {return true;}
     @Override public Bundle call(String method,String arg,Bundle extras) {
         Bundle result=new Bundle();
-        if ("status".equals(method) && StudioSettingsReceiver.enabled(getContext(),"rob-run"))
+        if ("status".equals(method) && GameWidget.running(getContext()))
             result.putLong("activeUntil",getContext().getSharedPreferences("widget",0).getLong("until",0));
         return result;
     }

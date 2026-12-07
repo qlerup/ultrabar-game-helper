@@ -1,20 +1,40 @@
-function roomKey(color, id, site, district, room, price, safes, cabinets) {
-  return {
-    id, color, district, price, name: site, location: district + " · ≈ $" + price, room,
-    equipment: [[String(safes), safes === 1 ? "Mini Drill" : "Mini Drills"], ["1", "USB Hacking Tool", "Optional"]],
-    contents: [[String(safes), safes === 1 ? "Large safe" : "Large safes"], [String(cabinets), "Cabinets"], ["1", "Computer"]]
-  };
-}
-const guides = {
-  "rob-run": {
-    name: "ROB RUN",
-    keys: [
-      roomKey("Purple", "gas-left", "Gas Station", "Downtown", "Left hidden room", "2,700", 1, 3),
-      roomKey("Purple", "reef", "Reef Hotel", "Sunny Beach", "Locked hotel room", "2,370", 2, 5),
-      roomKey("Purple", "gun-east", "Gun Shop", "Downtown", "East shop · locked room", "2,650", 2, 2),
-      roomKey("Purple", "pharmacy", "Pharmacy", "Downtown", "Locked pharmacy room", "2,450", 1, 3),
-      roomKey("Purple", "store-north", "Convenience Store", "Downtown", "North-east store · locked room", "2,350", 1, 3),
-      roomKey("Purple", "store-beach", "Convenience Store", "Sunny Beach", "Beach store · locked room", "2,880", 1, 3)
-    ]
-  }
-};
+// Offline location records. Sources and map conventions are documented in README.md.
+const guides = {"rob-run": {name: "ROB RUN", keys: [
+  {"id": "safe-8", "color": "Green", "name": "Convenience Store · Center", "district": "Downtown", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.8983, 0.6232]},
+  {"id": "safe-4", "color": "Green", "name": "Convenience Store · North", "district": "Downtown", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.9289, 0.4609]},
+  {"id": "safe-12", "color": "Green", "name": "Gas Station", "district": "Downtown", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.74, 0.5978]},
+  {"id": "safe-10", "color": "Green", "name": "Pharmacy", "district": "Downtown", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.8261, 0.6109]},
+  {"id": "safe-11", "color": "Green", "name": "Rusty Burgers Café", "district": "Downtown", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.7439, 0.6804]},
+  {"id": "safe-7", "color": "Green", "name": "Aristocrat's Mansion", "district": "Loraine Hills", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.3044, 0.2449]},
+  {"id": "safe-14", "color": "Green", "name": "Cottage No. 4", "district": "Loraine Hills", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.3817, 0.2783]},
+  {"id": "safe-9", "color": "Green", "name": "Convenience Store", "district": "Sunny Beach", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.2917, 0.6297]},
+  {"id": "safe-13", "color": "Green", "name": "Electronics Store", "district": "Sunny Beach", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.3889, 0.6761]},
+  {"id": "safe-6", "color": "Green", "name": "Ocean Breeze Café", "district": "Sunny Beach", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.3378, 0.9319]},
+  {"id": "safe-5", "color": "Green", "name": "Pharmacy", "district": "Sunny Beach", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.3739, 0.6659]},
+  {"id": "safe-2", "color": "Green", "name": "Reef Hotel", "district": "Sunny Beach", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.3067, 0.7355]},
+  {"id": "safe-1", "color": "Green", "name": "Seasons Hotel", "district": "Sunny Beach", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.3667, 0.7355]},
+  {"id": "safe-3", "color": "Green", "name": "Strip Club", "district": "Sunny Beach", "room": "Small safe", "metrics": [["Item", "Safe Key"]], "note": "Fence ≈ $500", "pin": [0.2317, 0.7333]},
+  {"id": "store-north", "color": "Purple", "name": "Convenience Store · North", "district": "Downtown", "room": "Locked room", "metrics": [["1", "Mini Drill"], ["1", "Large safe"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,350", "pin": [0.9289, 0.4609]},
+  {"id": "equipment-east", "color": "Purple", "name": "Equipment Store: East", "district": "Downtown", "room": "Locked room", "metrics": [["2", "Mini Drills"], ["2", "Large safes"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,250", "pin": [0.7994, 0.8232]},
+  {"id": "gas-left", "color": "Purple", "name": "Gas Station", "district": "Downtown", "room": "Left hidden room", "metrics": [["1", "Mini Drill"], ["1", "Large safe"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,700", "pin": [0.74, 0.5978]},
+  {"id": "gun-east", "color": "Purple", "name": "Gun Shop: East", "district": "Downtown", "room": "Locked room", "metrics": [["2", "Mini Drills"], ["2", "Large safes"], ["2", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,650", "pin": [0.8744, 0.8159]},
+  {"id": "pharmacy", "color": "Purple", "name": "Pharmacy", "district": "Downtown", "room": "Locked room", "metrics": [["1", "Mini Drill"], ["1", "Large safe"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,450", "pin": [0.8261, 0.6109]},
+  {"id": "cottage-room", "color": "Purple", "name": "Cottage No. 5", "district": "Loraine Hills", "room": "Locked room", "metrics": [["1", "Mini Drill"], ["1", "Large safe"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,340", "pin": [0.3483, 0.2681]},
+  {"id": "store-beach", "color": "Purple", "name": "Convenience Store", "district": "Sunny Beach", "room": "Locked room", "metrics": [["1", "Mini Drill"], ["1", "Large safe"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,880", "pin": [0.2917, 0.6297]},
+  {"id": "equipment-west", "color": "Purple", "name": "Equipment Store: West", "district": "Sunny Beach", "room": "Locked room", "metrics": [["2", "Mini Drills"], ["2", "Large safes"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,100", "pin": [0.3539, 0.6442]},
+  {"id": "gun-west", "color": "Purple", "name": "Gun Shop: West", "district": "Sunny Beach", "room": "Locked room", "metrics": [["2", "Mini Drills"], ["2", "Large safes"], ["2", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,250", "pin": [0.3406, 0.6797]},
+  {"id": "pharmacy-beach", "color": "Purple", "name": "Pharmacy", "district": "Sunny Beach", "room": "Locked room", "metrics": [["1", "Mini Drill"], ["1", "Large safe"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,570", "pin": [0.3739, 0.6659]},
+  {"id": "reef", "color": "Purple", "name": "Reef Hotel", "district": "Sunny Beach", "room": "Locked room", "metrics": [["2", "Mini Drills"], ["2", "Large safes"], ["5", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,370", "pin": [0.3067, 0.7355]},
+  {"id": "master", "color": "Purple", "name": "Player bases", "district": "Various locations", "room": "Protected storage", "metrics": [["Item", "Master Key"]], "note": "Use on protected storage at a player base. The location varies."},
+  {"id": "gas-right", "color": "Gold", "name": "Gas Station", "district": "Downtown", "room": "Right hidden room", "metrics": [["2", "Mini Drills"], ["2", "Large safes"], ["1", "Cabinet"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $5,820", "pin": [0.74, 0.5978]},
+  {"id": "deposit-fill", "color": "Gold", "name": "Looty Bay Bank", "district": "Downtown", "room": "Deposit Box Keys · unfilled", "metrics": [["Item", "Progress item"]], "note": "Carry the set while opening deposit boxes to fill it.", "pin": [0.8106, 0.3652]},
+  {"id": "card-3", "color": "Gold", "name": "Cottage No. 3", "district": "Loraine Hills", "room": "Keycard room", "metrics": [["Item", "Keycard"]], "note": "Fence ≈ $5,100", "pin": [0.3883, 0.2101]},
+  {"id": "deposit-full", "color": "Gold", "name": "Lenny’s Motel", "district": "Outside Looty Bay", "room": "Deposit Box Keys · full", "metrics": [["Item", "Barter item"]], "note": "Exchange the full set for the bank Gold Vault ID Card at the motel."},
+  {"id": "card-6", "color": "Gold", "name": "Art Gallery", "district": "Palmside", "room": "Vault", "metrics": [["Item", "Keycard"]], "note": "Fence ≈ $4,320", "pin": [0.5644, 0.8196]},
+  {"id": "card-2", "color": "Gold", "name": "Police Station", "district": "Palmside", "room": "Locked room", "metrics": [["Item", "Keycard"]], "note": "Fence ≈ $4,620", "pin": [0.5256, 0.6942]},
+  {"id": "card-1", "color": "Gold", "name": "Grand Hotel", "district": "Sunny Beach", "room": "Secret warehouse", "metrics": [["Item", "Keycard"]], "note": "Fence ≈ $5,620", "pin": [0.3283, 0.5188]},
+  {"id": "strip-vip", "color": "Gold", "name": "Strip Club", "district": "Sunny Beach", "room": "VIP room", "metrics": [["2", "Mini Drills"], ["2", "Large safes"], ["3", "Cabinets"]], "note": "1 computer · Optional: 1 USB Hacking Tool · Fence ≈ $2,570", "pin": [0.2317, 0.7333]},
+  {"id": "card-5", "color": "Exotic", "name": "Looty Bay Bank", "district": "Downtown", "room": "Gold vault", "metrics": [["Item", "ID Card"]], "note": "Trade a full Deposit Box Keys set for the ID card. · Fence ≈ $8,200", "pin": [0.8106, 0.3652]},
+  {"id": "card-4", "color": "Exotic", "name": "Police Station", "district": "Palmside", "room": "Armory", "metrics": [["Item", "ID Card"]], "note": "Trade 20 Evidence for the ID card. · Fence ≈ $7,200", "pin": [0.5256, 0.6942]},
+  {"id": "yacht", "color": "Exotic", "name": "Fence", "district": "Various locations", "room": "Yacht Key", "metrics": [["Item", "Valuable"]], "note": "Sell to a Fence. No fixed yacht lock is documented."}
+]}};

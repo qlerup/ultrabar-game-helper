@@ -21,6 +21,12 @@ button:focus-visible,a:focus-visible,select:focus-visible {outline:3px solid #bc
 .key-symbol:before {content:''; position:absolute; width:13px; height:13px; left:-4px; top:-5px; background:#202c2b; border:5px solid currentColor; border-radius:50%}
 .key-symbol:after {content:''; position:absolute; right:3px; top:7px; width:5px; height:10px; background:currentColor}
 .purple {color:#d39dff}
+.green {color:#90df9b} .gold {color:#ffd477} .exotic {color:#ff9979}
+#detail {display:flex; align-items:flex-start; gap:12px}
+#detail > div {flex:1; min-width:0}
+#map-button {flex:none; padding:0; border:1px solid #718b82; cursor:zoom-in; width:clamp(72px,22vw,180px); background:#153241}
+#map {width:100%; display:block}
+@media(max-height:200px){#map-button {width:80px}}
 .metric b,.metric span {display:block}
 .metric b {font-size:clamp(28px,5vw,50px); line-height:1; margin-bottom:3px; font-variant-numeric:tabular-nums}
 .metric:first-child {color:#c3f6b6; background:#223b2e; border-color:#547e61}
