@@ -24,9 +24,10 @@ button:focus-visible,a:focus-visible,select:focus-visible {outline:3px solid #bc
 .green {color:#90df9b} .gold {color:#ffd477} .exotic {color:#ff9979}
 #detail {display:flex; align-items:flex-start; gap:12px}
 #detail > div {flex:1; min-width:0}
-#map-button {flex:none; padding:0; border:1px solid #718b82; cursor:zoom-in; width:clamp(72px,22vw,180px); background:#153241}
-#map {width:100%; display:block}
-@media(max-height:200px){#map-button {width:80px}}
+body.mapped {--map-width:min(100vh,42vw); padding-right:var(--map-width); transition:padding-right .65s ease}
+body.mapped.wide {--map-width:min(200vh,66vw)}
+#map-button {position:fixed; top:0; right:0; width:var(--map-width); height:100vh; padding:0; border:0; cursor:zoom-in; background:#153241; transition:width .65s ease}
+#map {width:100%; height:100%; display:block}
 .metric b,.metric span {display:block}
 .metric b {font-size:clamp(28px,5vw,50px); line-height:1; margin-bottom:3px; font-variant-numeric:tabular-nums}
 .metric:first-child {color:#c3f6b6; background:#223b2e; border-color:#547e61}

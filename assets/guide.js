@@ -47,13 +47,20 @@ function showMap(key) {
   const canvas = el("map");
   const ctx = canvas.getContext("2d");
   const [x,y] = key.pin;
-  const side = canvas.width;
+  let current = 0;
   function paint(progress) {
+    current = progress;
     if (!atlas.complete || !atlas.naturalWidth) return;
-    const size = side * (1 + 3 * progress);
-    const offset = fraction => Math.max(side-size, Math.min(0,
-      progress*side/2 - fraction*(size-side+progress*side)));
-    const left=offset(x), top=offset(y);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+    const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    const side = Math.min(width, height);
+    const size = Math.max(width,height) * (1 + 3 * progress);
+    const offset = (span, pin) => Math.min(0, Math.max(span-size,
+      (span-size)/2 + progress*(0.5-pin)*size));
+    const left=offset(width,x), top=offset(height,y);
     ctx.drawImage(atlas,left,top,size,size);
     ctx.beginPath();
     ctx.arc(left+x*size,top+y*size,side*0.026,0,2*Math.PI);
@@ -61,12 +68,13 @@ function showMap(key) {
     ctx.strokeStyle="#322414"; ctx.lineWidth=side*0.012; ctx.stroke();
   }
   paint(0);
-  atlas.onload = () => paint(0);
+  atlas.onload = window.onresize = () => paint(current);
   button.onclick = () => {
     cancelAnimationFrame(mapFrame);
+    document.body.classList.add("wide");
     const start = performance.now();
     function draw(now) {
-      const t = Math.max(0,Math.min(1,(now-start)/3200));
+      const t = Math.max(0,Math.min(1,(now-start)/6400));
       paint((1-Math.cos(Math.PI*t))/2);
       if (t<1) mapFrame=requestAnimationFrame(draw);
     }
@@ -87,6 +95,9 @@ function render() {
   const sites = groups(districts.get(district) || [], "name");
   const local = sites.get(site) || [];
   const key = local.find(item => item.id === keyId);
+  window.onresize = atlas.onload = null;
+  document.body.classList.remove("wide");
+  document.body.classList.toggle("mapped", Boolean(key && key.pin));
   let title = "Choose a key color";
   let trail = [];
   parent = null;

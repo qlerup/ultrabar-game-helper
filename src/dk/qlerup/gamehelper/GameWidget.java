@@ -39,7 +39,12 @@ public final class GameWidget extends AppWidgetProvider {
         return view;
     }
 
+    private static void notifyClock(Context c) {
+        c.sendBroadcast(new Intent("dk.qlerup.gamehelper.SESSION_CHANGED").setPackage("dk.qlerup.flipclock"));
+    }
+
     static void refresh(Context c) {
+        notifyClock(c);
         AppWidgetManager manager = AppWidgetManager.getInstance(c);
         manager.updateAppWidget(new ComponentName(c, GameWidget.class), render(c));
     }
@@ -60,7 +65,8 @@ public final class GameWidget extends AppWidgetProvider {
         Intent expire = new Intent(c, GameWidget.class).setAction(EXPIRE);
         alarms.setExact(AlarmManager.ELAPSED_REALTIME, now + TIMEOUT_MS,
             PendingIntent.getBroadcast(c, 0, expire, PendingIntent.FLAG_IMMUTABLE));
-        if (!alreadyRunning) refresh(c);
+        if (alreadyRunning) notifyClock(c);
+        else refresh(c);
     }
 
     @Override public void onReceive(Context c, Intent i) {
