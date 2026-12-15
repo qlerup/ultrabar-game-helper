@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory(prefix="game-helper-build-") as directory:
         apk.write(ROOT / "widget.json", "assets/ultrabar-widgets.json")
         apk.writestr("assets/ultrabar-panel.json",subprocess.check_output(["node","build_panel.js"],cwd=ROOT))
         apk.write(ROOT / "studio-settings.json", "assets/studio-settings.json")
+        apk.write(ROOT / "studio-desktop.json", "assets/studio-desktop.json")
         apk.write(build / "classes.dex", "classes.dex")
     aligned = build / "aligned.apk"
     run(TOOLS / f"zipalign{EXE}", "-f", "4", unsigned, aligned)

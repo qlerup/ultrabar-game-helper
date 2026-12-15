@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dk.qlerup.gamehelper" android:versionCode="109" android:versionName="1.0.9">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dk.qlerup.gamehelper" android:versionCode="110" android:versionName="1.1.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
     <application android:label="Game Helper" android:icon="@drawable/idle_guide" android:allowBackup="false" android:debuggable="false" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
         <meta-data android:name="ultrabar.guidePanel" android:value="1"/>
@@ -12,6 +12,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/game_widget"/>
         </receiver>
         <receiver android:name=".StudioWidgetPreview" android:exported="true" android:permission="android.permission.DUMP"/>
+        <receiver android:name=".StudioActivityReceiver" android:exported="true" android:permission="android.permission.DUMP"/>
         <receiver android:name=".GameCheckReceiver" android:exported="true" android:permission="android.permission.DUMP"/>
     </application>
 </manifest>
